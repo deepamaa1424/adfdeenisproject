@@ -1,0 +1,17 @@
+{
+	"name": "LS_SQLSERVER_SOURCE",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "DESKTOP-JQ0Q2PK\\SQLEXPRESS",
+			"database": "JOB2026Nov",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Saratd",
+			"encryptedCredential": "ew0KICAiVmVyc2lvbiI6ICIyMDE3LTExLTMwIiwNCiAgIlByb3RlY3Rpb25Nb2RlIjogIktleSIsDQogICJTZWNyZXRDb250ZW50VHlwZSI6ICJQbGFpbnRleHQiLA0KICAiQ3JlZGVudGlhbElkIjogIkRBVEFGQUNUT1JZQDQyRjRFQ0Q5LTI2MUQtNEU2Ni05NTE1LUZERDIzQjc4QkU1RV8wZjA3ZGIxYi02MGFjLTQ5ZjMtOTdjZC1lNjQzMzU4NzhjODAiDQp9"
+		}
+	}
+}

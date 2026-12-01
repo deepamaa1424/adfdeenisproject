@@ -1,0 +1,16 @@
+{
+	"name": "adfdeenisproject",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "caeb21f0-7976-4f29-bf27-1b59a299293e",
+		"tenantId": "4cd73337-1990-4d2b-bd67-1eeed9c08462"
+	}
+}

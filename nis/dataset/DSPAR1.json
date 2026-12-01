@@ -1,0 +1,20 @@
+{
+	"name": "DSPAR1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LSPAR1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": "outputcsv1"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
