@@ -1,0 +1,202 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adfdeenisproject"
+		},
+		"LSCSVPAR1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LSCSVPAR1'"
+		},
+		"LSMULTICSV1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LSMULTICSV1'"
+		},
+		"LSPAR1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LSPAR1'"
+		},
+		"LS_ADLSCSV_ADLSPARQET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSCSV_ADLSPARQET'"
+		},
+		"LS_ADLSCSV_ADLSPARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSCSV_ADLSPARQUET'"
+		},
+		"LS_ADLSPARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLSPARQUET'"
+		},
+		"LS_ADLS_SINK_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_ADLS_SINK'"
+		},
+		"LS_MULTICSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_MULTICSV'"
+		},
+		"LS_SQLSERVER_SOURCE_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SQLSERVER_SOURCE'"
+		},
+		"LSCSVPAR1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsource1.dfs.core.windows.net/"
+		},
+		"LSMULTICSV1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsinksto.dfs.core.windows.net/"
+		},
+		"LSPAR1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsinksto2.dfs.core.windows.net/"
+		},
+		"LS_ADLSCSV_ADLSPARQET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsousto.dfs.core.windows.net/"
+		},
+		"LS_ADLSCSV_ADLSPARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsousto.dfs.core.windows.net/"
+		},
+		"LS_ADLSPARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsinksto.dfs.core.windows.net/"
+		},
+		"LS_ADLS_SINK_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsousto.dfs.core.windows.net/"
+		},
+		"LS_MULTICSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdeeniscsvsousto.dfs.core.windows.net/"
+		},
+		"LS_SQLSERVER_SOURCE_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "DESKTOP-JQ0Q2PK\\SQLEXPRESS"
+		},
+		"LS_SQLSERVER_SOURCE_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "JOB2026Nov"
+		},
+		"LS_SQLSERVER_SOURCE_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Saratd"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adfdeenisproject_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LSCSVPAR1_accountKey": {
+						"value": "[parameters('LSCSVPAR1_accountKey')]"
+					},
+					"LSMULTICSV1_accountKey": {
+						"value": "[parameters('LSMULTICSV1_accountKey')]"
+					},
+					"LSPAR1_accountKey": {
+						"value": "[parameters('LSPAR1_accountKey')]"
+					},
+					"LS_ADLSCSV_ADLSPARQET_accountKey": {
+						"value": "[parameters('LS_ADLSCSV_ADLSPARQET_accountKey')]"
+					},
+					"LS_ADLSCSV_ADLSPARQUET_accountKey": {
+						"value": "[parameters('LS_ADLSCSV_ADLSPARQUET_accountKey')]"
+					},
+					"LS_ADLSPARQUET_accountKey": {
+						"value": "[parameters('LS_ADLSPARQUET_accountKey')]"
+					},
+					"LS_ADLS_SINK_accountKey": {
+						"value": "[parameters('LS_ADLS_SINK_accountKey')]"
+					},
+					"LS_MULTICSV_accountKey": {
+						"value": "[parameters('LS_MULTICSV_accountKey')]"
+					},
+					"LS_SQLSERVER_SOURCE_password": {
+						"value": "[parameters('LS_SQLSERVER_SOURCE_password')]"
+					},
+					"LSCSVPAR1_properties_typeProperties_url": {
+						"value": "[parameters('LSCSVPAR1_properties_typeProperties_url')]"
+					},
+					"LSMULTICSV1_properties_typeProperties_url": {
+						"value": "[parameters('LSMULTICSV1_properties_typeProperties_url')]"
+					},
+					"LSPAR1_properties_typeProperties_url": {
+						"value": "[parameters('LSPAR1_properties_typeProperties_url')]"
+					},
+					"LS_ADLSCSV_ADLSPARQET_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSCSV_ADLSPARQET_properties_typeProperties_url')]"
+					},
+					"LS_ADLSCSV_ADLSPARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSCSV_ADLSPARQUET_properties_typeProperties_url')]"
+					},
+					"LS_ADLSPARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLSPARQUET_properties_typeProperties_url')]"
+					},
+					"LS_ADLS_SINK_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_SINK_properties_typeProperties_url')]"
+					},
+					"LS_MULTICSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_MULTICSV_properties_typeProperties_url')]"
+					},
+					"LS_SQLSERVER_SOURCE_properties_typeProperties_server": {
+						"value": "[parameters('LS_SQLSERVER_SOURCE_properties_typeProperties_server')]"
+					},
+					"LS_SQLSERVER_SOURCE_properties_typeProperties_database": {
+						"value": "[parameters('LS_SQLSERVER_SOURCE_properties_typeProperties_database')]"
+					},
+					"LS_SQLSERVER_SOURCE_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SQLSERVER_SOURCE_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "adfdeenisproject_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adfdeenisproject_ArmTemplate_0')]"
+			]
+		}
+	]
+}
